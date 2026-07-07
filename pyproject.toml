@@ -1,0 +1,30 @@
+[project]
+name = "balochi-ai-agent"
+version = "0.1.0"
+description = "A multi-agent system for Balochi language AI — translation, OCR, and ASR powered by Google ADK 2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "mcp>=1.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+# Entry point so `agents-cli` and `adk` can discover the root agent.
+# Also provides `balochi-ai` as a standalone CLI command.
+[project.scripts]
+balochi-ai = "app.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "mcp_server*"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+

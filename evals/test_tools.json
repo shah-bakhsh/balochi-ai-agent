@@ -1,0 +1,30 @@
+[
+  {
+    "name": "translation_tool_bal_to_en",
+    "description": "Test that translation_agent calls translate_balochi with correct direction.",
+    "input": "Translate to English: بلوچی زبان",
+    "expected_tool_use": ["translate_balochi"],
+    "reference_output": ""
+  },
+  {
+    "name": "translation_tool_en_to_bal",
+    "description": "Test that translation_agent calls translate_balochi for English-to-Balochi.",
+    "input": "Translate 'water' to Balochi",
+    "expected_tool_use": ["translate_balochi"],
+    "reference_output": ""
+  },
+  {
+    "name": "ocr_tool_call",
+    "description": "Test that ocr_agent calls extract_balochi_text with the given image path.",
+    "input": "Extract the Balochi text from C:\\images\\page.png",
+    "expected_tool_use": ["extract_balochi_text"],
+    "reference_output": ""
+  },
+  {
+    "name": "asr_tool_call",
+    "description": "Test that asr_agent calls transcribe_balochi_speech with the given audio path.",
+    "input": "Transcribe the Balochi speech from C:\\audio\\clip.wav",
+    "expected_tool_use": ["transcribe_balochi_speech"],
+    "reference_output": ""
+  }
+]
