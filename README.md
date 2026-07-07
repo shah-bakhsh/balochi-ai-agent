@@ -1,347 +1,285 @@
-# 🌍 Balochi AI Agent
+<p align="center">
+  <img src="thumbnail.png" alt="Balochi AI Agent Banner" width="700" height="350">
+</p>
 
-[![Python Version](https://img.shields.io/badge/python-3.11%2B-blue.svg?style=flat-square)](https://www.python.org/)
-[![Google ADK Version](https://img.shields.io/badge/Google--ADK-2.0-orange.svg?style=flat-square)](https://google.github.io/adk-docs/)
-[![MCP Protocol](https://img.shields.io/badge/MCP-1.0.0-green.svg?style=flat-square)](https://modelcontextprotocol.io/)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow.svg?style=flat-square)](https://huggingface.co/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Build Status](https://img.shields.io/badge/tests-passing-brightgreen.svg?style=flat-square)](#testing)
-
-> **The first multi-agent AI system for the Balochi language** — translation, OCR, and speech recognition powered by Google ADK 2.0, MCP (Model Context Protocol), and custom HuggingFace models.
+<h1 align="center">🌍 Balochi AI Agent Suite</h1>
 
 <p align="center">
-  <img src="thumbnail.png" alt="Balochi AI Agent Thumbnail" width="560" height="280">
+  <strong>The Pioneer Multi-Agent AI System for the Balochi Language</strong><br>
+  <em>Breaking linguistic boundaries through Agentic Translation, Nastaliq OCR, and Speech Recognition.</em>
 </p>
+
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%2B-blue.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
+  <a href="https://google.github.io/adk-docs/"><img src="https://img.shields.io/badge/Google--ADK-2.0-orange.svg?style=for-the-badge&logo=google&logoColor=white" alt="ADK"></a>
+  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-1.0.0-green.svg?style=for-the-badge&logo=json&logoColor=white" alt="MCP"></a>
+  <a href="https://huggingface.co/"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow.svg?style=for-the-badge" alt="Hugging Face"></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-red.svg?style=for-the-badge" alt="License"></a>
+</p>
+
+<br>
+
+> [!IMPORTANT]
+> **Balochi is spoken by over 15 million people** across Pakistan, Iran, Afghanistan, and the Gulf states—yet it remains virtually unsupported by mainstream NLP. This project changes the status quo, offering the first fully-functional, secure, and production-ready multi-agent framework dedicated to Balochi language processing.
 
 ---
 
 ## 📌 Table of Contents
-
-- [Problem Statement](#-problem-statement)
-- [Solution Overview](#-solution-overview)
-- [System Architecture](#-system-architecture)
-- [Project Directory Structure](#-project-directory-structure)
-- [Quickstart & Setup](#-quickstart--setup)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Environment Variables](#environment-variables)
-- [Usage Guide](#-usage-guide)
-  - [Running the Agent](#running-the-agent)
-  - [Downloading Model Weights Locally](#downloading-model-weights-locally)
-- [MCP Server Interface](#-mcp-server-interface)
-- [Security & Input Validation](#-security--input-validation)
-- [Testing & Evaluations](#-testing--evaluations)
-- [Deployment Guide](#-deployment-guide)
-  - [Deploying to HuggingFace Spaces](#deploying-to-huggingface-spaces)
-  - [Deploying to Google Cloud Run](#deploying-to-google-cloud-run)
-- [Troubleshooting](#-troubleshooting)
-- [Author & License](#-author--license)
+* [✨ Features & Capabilities](#-features--capabilities)
+* [🏗️ Core Architecture](#%EF%B8%8F-core-architecture)
+* [📁 Project Blueprint](#-project-blueprint)
+* [⚡ Quick Setup](#-quick-setup)
+* [🎮 Interactive Usage](#-interactive-usage)
+* [🔌 MCP Developer Tools](#-mcp-developer-tools)
+* [🛡️ Hardened Security Gates](#%EF%B8%8F-hardened-security-gates)
+* [🧪 Verification & Testing](#-verification--testing)
+* [🚀 Production Deployment](#-production-deployment)
+* [🛠️ Troubleshooting](#%EF%B8%8F-troubleshooting)
 
 ---
 
-## 🔍 Problem Statement
+## ✨ Features & Capabilities
 
-**Balochi is spoken by ~15 million people** across Pakistan, Iran, Afghanistan, and the Gulf states — yet it remains one of the most underserved languages in modern AI and NLP.
+Our framework delegates tasks dynamically between three specialized agents, each fine-tuned for a specific domain:
 
-| Reality | Impact |
-|:---|:---|
-| **No mainstream translation APIs** support Balochi | Speakers are excluded from cross-language communication |
-| **No OCR systems** recognize Balochi Nastaliq script | Historical documents, books, and signage cannot be digitized |
-| **No speech recognition** exists for Balochi | Voice interfaces, accessibility tools, and audio transcription are impossible |
-| **~15 million speakers, near-zero AI tooling** | An entire language community is invisible to the AI revolution |
-
-Existing multilingual models (Google Translate, GPT, etc.) either do not support Balochi at all or produce unusable outputs. The language's unique Nastaliq script, diverse dialects, and limited digitized corpora present severe engineering challenges. **This project bridges that digital divide.**
+<table>
+  <tr>
+    <td align="center"><b>Capability</b></td>
+    <td align="center"><b>Specialist Agent</b></td>
+    <td align="center"><b>Backend Engine / Model</b></td>
+    <td align="center"><b>Status</b></td>
+  </tr>
+  <tr>
+    <td align="center">🔤<br><b>Translation</b></td>
+    <td><code>translation_agent</code><br>Handles complex English ↔ Balochi idioms and scripts.</td>
+    <td><a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ur"><code>Helsinki-NLP/opus-mt</code></a> (Proxy Engine)</td>
+    <td align="center">🟢 Active</td>
+  </tr>
+  <tr>
+    <td align="center">📷<br><b>Nastaliq OCR</b></td>
+    <td><code>ocr_agent</code><br>Extracts handwritten and printed Nastaliq text from images.</td>
+    <td><a href="https://huggingface.co/shahbakhsh/balochi-ocr-gemma4"><code>balochi-ocr-gemma4</code></a></td>
+    <td align="center">🟢 Active</td>
+  </tr>
+  <tr>
+    <td align="center">🎙️<br><b>ASR Speech</b></td>
+    <td><code>asr_agent</code><br>Transcribes spoken Balochi audio into digitized text.</td>
+    <td><a href="https://huggingface.co/shahbakhsh/balochi-asr-gemma4"><code>balochi-asr-gemma4</code></a></td>
+    <td align="center">🟢 Active</td>
+  </tr>
+</table>
 
 ---
 
-## 💡 Solution Overview
-
-**Balochi AI Agent** is a state-of-the-art multi-agent system that brings three core AI capabilities to the Balochi language:
-
-| Capability | What it does | Powered by | Status |
-|:---:|:---|:---|:---:|
-| 🔤 **Translation** | Balochi ↔ English bidirectional translation | `Helsinki-NLP/opus-mt` (Urdu proxy) | Active / Production-Ready |
-| 📷 **OCR** | Extract Balochi Nastaliq script from images | `shahbakhsh/balochi-ocr-gemma4` | Active / Production-Ready |
-| 🎙️ **ASR** | Transcribe Balochi speech audio to text | `shahbakhsh/balochi-asr-gemma4` | Active / Production-Ready |
-
-All three capabilities are orchestrated by a **single intelligent router** that validates inputs for safety, parses intents, and transfers execution to the specialized sub-agent — all built on the robust **Google ADK 2.0** framework.
-
----
-
-## 🏗️ System Architecture
+## 🏗️ Core Architecture
 
 ```
-┌──────────────────────────────────────────────────────────────────────────┐
-│                          BALOCHI AI AGENT                                │
-│                     ADK 2.0 Multi-Agent System                           │
-│                                                                          │
-│                        ┌──────────────┐                                  │
-│                        │  User Input  │                                  │
-│                        └──────┬───────┘                                  │
-│                               │                                          │
-│                               ▼                                          │
-│                 ┌─────────────────────────────┐                          │
-│                 │   validate_user_input        │  ← Security gate        │
-│                 │   (empty / length / injection)│    (input_validator.py) │
-│                 └──────────────┬────────────────┘                        │
-│                         pass ──┤── fail → rejection message              │
-│                               │                                          │
-│                               ▼                                          │
-│                 ┌─────────────────────────────┐                          │
-│                 │   classify_request           │  ← Heuristic router     │
-│                 │   (keyword + signal scoring) │    (agent.py)           │
-│                 └──────────────┬────────────────┘                        │
-│                               │                                          │
-│                               ▼                                          │
-│                 ┌─────────────────────────────┐                          │
-│                 │  Orchestrator LLM (Gemini)   │  ← Final routing       │
-│                 │  balochi_orchestrator         │    decision             │
-│                 └───┬─────────┼─────────┬──────┘                        │
-│                     │         │         │                                │
-│          ┌──────────┘         │         └──────────┐                    │
-│          ▼                    ▼                     ▼                    │
-│  ┌────────────────┐  ┌────────────────┐  ┌─────────────────┐           │
-│  │ translation    │  │   ocr_agent    │  │    asr_agent    │           │
-│  │ _agent         │  │                │  │                 │           │
-│  │                │  │ Tool:          │  │ Tool:           │           │
-│  │ Tool:          │  │ extract_       │  │ transcribe_     │           │
-│  │ translate_     │  │ balochi_text   │  │ balochi_speech  │           │
-│  │ balochi        │  │                │  │                 │           │
-│  └───────┬────────┘  └───────┬────────┘  └────────┬────────┘           │
-│          │                   │                     │                    │
-│          └─────────┐         │         ┌───────────┘                    │
-│                    ▼         ▼         ▼                                │
-│          ┌───────────────────────────────────────┐                      │
-│          │         MCP Server (server.py)        │                      │
-│          │                                       │                      │
-│          │  translate_balochi()     → HF API     │                      │
-│          │  extract_balochi_text()  → HF API     │                      │
-│          │  transcribe_balochi_speech() → HF API │                      │
-│          └───────────────────────────────────────┘                      │
-│                              │                                          │
-│                              ▼                                          │
-│                   HuggingFace Inference API                              │
-│                   (Custom-trained models)                                │
-└──────────────────────────────────────────────────────────────────────────┘
+                 ┌───────────────────────────────────────┐
+                 │          🔴 Incoming User Query       │
+                 └──────────────────┬────────────────────┘
+                                    │
+                                    ▼
+                 ┌───────────────────────────────────────┐
+                 │       🛡️ input_validator.py           │
+                 │   (Empty / Length / Injection Check)  │
+                 └──────────────────┬────────────────────┘
+                                    │ Pass
+                                    ▼
+                 ┌───────────────────────────────────────┐
+                 │       🧠 Heuristic Router             │
+                 │    (agent.py / classify_request)      │
+                 └──────────────────┬────────────────────┘
+                                    │ Classified
+                                    ▼
+                 ┌───────────────────────────────────────┐
+                 │     🔮 Orchestrator (Gemini Flash)    │
+                 │     Invokes dynamic agent-transfer    │
+                 └─────────┬────────┼────────┬───────────┘
+                           │        │        │
+         ┌─────────────────┘        │        └──────────────────┐
+         ▼                          ▼                           ▼
+┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐
+│ 🔤 translation   │      │ 📷 ocr_agent     │      │ 🎙️ asr_agent      │
+│    _agent        │      │                  │      │                  │
+│    Tool:         │      │    Tool:         │      │    Tool:         │
+│    translate_    │      │    extract_      │      │    transcribe_   │
+│    balochi       │      │    balochi_text  │      │    balochi_speech│
+└────────┬─────────┘      └────────┬─────────┘      └────────┬─────────┘
+         │                         │                         │
+         └─────────────────┐       │       ┌─────────────────┘
+                           ▼       ▼       ▼
+                 ┌───────────────────────────────────────┐
+                 │       🔌 MCP Server (server.py)       │
+                 │    Establishes connection to HF API   │
+                 └──────────────────┬────────────────────┘
+                                    │ Authenticated Request
+                                    ▼
+                 ┌───────────────────────────────────────┐
+                 │     🤗 HuggingFace Inference API      │
+                 └───────────────────────────────────────┘
 ```
 
-- **Input Validation**: The security gate ([input_validator.py](app/input_validator.py)) verifies that the input is non-empty, fits within length limitations, uses a secure file format, and has no prompt injection attacks.
-- **Routing**: [agent.py](app/agent.py) scores input signal heuristics to check if the input is standard text, image path, or audio path. It then triggers Gemini Flash to officially transfer the session to the specialized sub-agent.
-- **Sub-agents**: Each specialized agent ([translation_agent.py](app/translation_agent.py), [ocr_agent.py](app/ocr_agent.py), and [asr_agent.py](app/asr_agent.py)) uses their dedicated system instructions and MCP-exposing tool definitions.
-- **MCP Server**: The Model Context Protocol server ([server.py](mcp_server/server.py)) handles API execution, automatic network retries, and fallback routing for Hugging Face inference.
+> [!TIP]
+> This system is built using **Google ADK 2.0** graph-based transfer mechanisms, allowing agents to hand off the user session directly, instead of forcing a single model to hold all tools in memory.
 
 ---
 
-## 📁 Project Directory Structure
+## 📁 Project Blueprint
 
 ```
 balochi_ai_agent/
 ├── app/
-│   ├── __init__.py              # Exports root_agent for agents-cli discovery
-│   ├── __main__.py              # Entry point for `python -m app`
-│   ├── agent.py                 # Root orchestrator (validate → classify → route)
-│   ├── translation_agent.py     # Balochi ↔ English translation sub-agent
-│   ├── ocr_agent.py             # Image → Balochi text sub-agent
-│   ├── asr_agent.py             # Audio → Balochi text sub-agent
-│   └── input_validator.py       # Input validation & prompt injection guard
+│   ├── __init__.py              # Exposes root_agent for adk/agents-cli discovery
+│   ├── __main__.py              # CLI/Web entry point
+│   ├── agent.py                 # Central orchestrator & router
+│   ├── translation_agent.py     # Translation sub-agent
+│   ├── ocr_agent.py             # OCR image-extraction sub-agent
+│   ├── asr_agent.py             # ASR voice-transcription sub-agent
+│   └── input_validator.py       # Regex-based prompt injection guard
 ├── mcp_server/
-│   ├── __init__.py
-│   └── server.py                # MCP tool server (3 HuggingFace tools)
+│   └── server.py                # Model Context Protocol (MCP) server
 ├── evals/
-│   ├── test_routing.json        # Evaluation: orchestrator routing decisions
-│   └── test_tools.json          # Evaluation: sub-agent tool calls
+│   ├── test_routing.json        # Evaluation: Routing decisions
+│   └── test_tools.json          # Evaluation: Sub-agent tools
 ├── tests/
-│   ├── __init__.py
-│   └── test_agent.py            # Automated Unit & Integration test suite
-├── .env.example                 # Template for environment configuration
-├── .gitignore                   # Safe configuration for Git exclusion rules
-├── CONTEXT.md                   # Technical design & background context
-├── download_model.py            # Local model weight downloader
-├── pyproject.toml               # Package dependencies & entry point scripts
-├── README.md                    # This developer documentation
-└── test_all_tools.py            # Tool suite manual verification CLI script
+│   └── test_agent.py            # Complete Unit & Integration tests
+├── download_model.py            # Local weights downloader
+├── pyproject.toml               # Package dependencies & commands
+├── README.md                    # This VIP documentation
+└── thumbnail.png                # Visual header artwork
 ```
 
 ---
 
-## ⚡ Quickstart & Setup
+## ⚡ Quick Setup
 
 ### Prerequisites
-- **Python 3.11 or newer**
-- A **Google AI API key** (Gemini model orchestration)
-- A **HuggingFace API token** (custom AI models inference)
+* **Python 3.11+** installed.
+* **Google Gemini API Key** (from [Google AI Studio](https://aistudio.google.com/)).
+* **Hugging Face API Token** (from [Hugging Face Settings](https://huggingface.co/settings/tokens)).
 
-### Installation
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/shahbakhsh/balochi-ai-agent.git
-   cd balochi_ai_agent
-   ```
+### 1. Installation
+Clone the repository and install it in editable/developer mode:
+```bash
+git clone https://github.com/shah-bakhsh/balochi-ai-agent.git
+cd balochi_ai_agent
+python -m venv .venv
 
-2. **Set up a Virtual Environment**:
-   ```bash
-   python -m venv .venv
-   
-   # Activate on Linux/macOS:
-   source .venv/bin/activate
-   # Activate on Windows:
-   .venv\Scripts\activate
-   ```
+# Activate environment:
+# On Windows:
+.venv\Scripts\activate
+# On Linux/macOS:
+source .venv/bin/activate
 
-3. **Install Dependencies**:
-   ```bash
-   pip install -e ".[dev]"
-   ```
+pip install -e ".[dev]"
+```
 
-### Environment Variables
-Copy `.env.example` to `.env` and fill in your API tokens:
+### 2. Configure Environment
+Create a `.env` file in the project root:
 ```bash
 cp .env.example .env
 ```
-Ensure your `.env` contains:
+Open `.env` and fill in your credentials:
 ```env
-# Google AI API Key (required)
-GOOGLE_API_KEY=your-gemini-api-key-here
-
-# HuggingFace API Token (required for translation/OCR/ASR)
-HF_TOKEN=your-huggingface-token-here
-
-# Optional: Override the model (default: gemini-2.5-flash)
-GOOGLE_GENAI_MODEL=gemini-2.5-flash
+GOOGLE_API_KEY=your_gemini_api_key_here
+HF_TOKEN=your_huggingface_token_here
 ```
 
 ---
 
-## 🎮 Usage Guide
+## 🎮 Interactive Usage
 
-### Running the Agent
-You can start an interactive chat session with the Balochi AI agent using several methods:
+Launch the agent interactively using any of the following command suites:
 
-**Using the `agents-cli` (Google ADK):**
 ```bash
-agents-cli run app
-```
-
-**Using the `adk` CLI:**
-```bash
+# Method 1: Google ADK CLI (Recommended)
 adk run app
-```
 
-**Using Python modules directly:**
-```bash
+# Method 2: Standard agents-cli
+agents-cli run app
+
+# Method 3: Standalone executable alias (after pip install)
+balochi-ai
+
+# Method 4: Standard Python Execution
 python -m app
 ```
 
-**Using the global script command** (once installed in editable mode via pip):
-```bash
-balochi-ai
+---
+
+## 🔌 MCP Developer Tools
+
+The integrated **Model Context Protocol (MCP)** server (`mcp_server/server.py`) runs over `stdio` and exposes three rich developer tools for API workflows:
+
+```json
+// Example schema response for "translate_balochi"
+{
+  "status": "success",
+  "source_text": "Hello, how are you?",
+  "direction": "en-to-bal",
+  "translated_text": "سلام، تو چطورئے؟"
+}
 ```
 
----
-
-### Downloading Model Weights Locally
-If you want to inspect, test, or run inference on the Balochi Translation model (`Bakhteyar/Balochi-Model`) locally:
-```bash
-python download_model.py
-```
-This utility loads your `HF_TOKEN` from the environment and pulls down `model.safetensors` alongside config structures to the local `models/Balochi_Model/` directory.
+* 🌍 **`translate_balochi(text, direction)`**: Bidirectional translation between English and Balochi.
+* 📷 **`extract_balochi_text(image_path)`**: High-speed OCR targeting Nastaliq handwriting and documents.
+* 🎙️ **`transcribe_balochi_speech(audio_path)`**: Speech-to-text processing for Balochi audio dialects.
 
 ---
 
-## 🔌 MCP Server Interface
+## 🛡️ Hardened Security Gates
 
-The MCP server ([server.py](mcp_server/server.py)) runs over `stdio` transport. It exposes three developer tools:
+Safety is enforced at the entry point of the orchestrator. The **`input_validator`** rejects requests if they fail any of the following:
 
-### `translate_balochi`
-- **Arguments**:
-  - `text` (string): Text content to translate.
-  - `direction` (string): Either `bal-to-en` (Balochi-to-English) or `en-to-bal` (English-to-Balochi).
-- **Behavior**: Translates the text and returns a status dictionary.
-
-### `extract_balochi_text`
-- **Arguments**:
-  - `image_path` (string): Absolute file path to an image containing Balochi text.
-- **Behavior**: Extracts Nastaliq script from `.png`, `.jpg`, etc. using `shahbakhsh/balochi-ocr-gemma4`.
-
-### `transcribe_balochi_speech`
-- **Arguments**:
-  - `audio_path` (string): Absolute file path to audio recording.
-- **Behavior**: Transcribes Balochi voice content to text using `shahbakhsh/balochi-asr-gemma4`.
+* **Size Limits**: Inputs are capped at `2,000` characters to prevent buffer or context window exhaustion.
+* **Format Control**: File paths are strictly validated to check for existance and safe extensions (`.png`, `.jpg`, `.wav`, `.mp3`, etc.).
+* **Prompt Injection Guard**: Uses 16 compiled regex patterns to stop malicious jailbreaks:
+  * Overrides (*"ignore previous rules..."*)
+  * Delimiters (*`</system>`*, *`[INST]`*)
+  * System prompt extraction (*"show your developer settings..."*)
 
 ---
 
-## 🛡️ Security & Input Validation
+## 🧪 Verification & Testing
 
-The system implements multi-layered security gates inside [input_validator.py](app/input_validator.py) to protect LLM prompts and APIs:
-
-1. **Length Threshold**: Rejects any text inputs exceeding 2000 characters to prevent buffer issues or system overload.
-2. **File Safety**: Enforces strict extension validation for inputs:
-   - *Images*: PNG, JPG, JPEG, WEBP, BMP, TIFF
-   - *Audio*: WAV, MP3, FLAC, OGG, M4A, AAC
-3. **Prompt Injection Protection**: Employs 16 regex patterns to catch:
-   - Instruction overrides (e.g. *"ignore previous instructions"*)
-   - Delimiter escapes (e.g. `</system>`, `[INST]`)
-   - Role hijack attempts (e.g. *"you are now a pirate"*)
-   - Jailbreak codes (e.g. *"DAN mode"*, *"developer mode"*)
-
----
-
-## 🧪 Testing & Evaluations
-
-The project includes unit, integration, and routing evaluation test suites.
-
-### Running Unit Tests
-Unit tests run completely offline and mock out live network connections to verify code logic:
+### 1. Run Offline Unit Tests
+Run 55+ unit tests locally without using any of your API key quotas:
 ```bash
 pytest tests/test_agent.py -v -s -k "not integration"
 ```
 
-### Running Integration Tests
-Integration tests test live HTTP connections against HuggingFace and Gemini models:
+### 2. Run Integration Tests
+Test full connectivity to Google Gemini and Hugging Face servers:
 ```bash
 pytest tests/test_agent.py -v -s -k "integration"
 ```
 
-### Running Routing & Tool Evaluations
-Evaluate agent graph-routing accuracy with preset JSON test suites:
+### 3. Run Routing Evaluations
+Verify the accuracy of the orchestrator’s routing decisions:
 ```bash
 agents-cli eval app evals/
 ```
 
 ---
 
-## 🚀 Deployment Guide
+## 🚀 Production Deployment
 
-### Deploying to HuggingFace Spaces
-You can deploy this agent as a Dockerized app in HuggingFace Spaces:
-
-1. **Create a new Space** in [huggingface.co/spaces](https://huggingface.co/spaces):
-   - Choose **Docker** as the SDK.
-   - Choose **CPU Basic** (free tier is fully compatible).
-2. **Create Dockerfile**: A `Dockerfile` is provided in the repository configuration:
-   ```dockerfile
-   FROM python:3.11-slim
-   WORKDIR /app
-   COPY . .
-   RUN pip install --no-cache-dir -e .
-   EXPOSE 8080
-   CMD ["python", "-m", "app"]
-   ```
-3. **Configure Environment Variables**:
-   Go to your Space settings and add:
-   - `GOOGLE_API_KEY`
-   - `HF_TOKEN`
-4. **Push to HuggingFace Remote**:
+### 🐳 Deploying to HuggingFace Spaces (Docker)
+1. Create a new Space on HuggingFace and select the **Docker** SDK.
+2. In the Space settings, configure your Secrets:
+   * `GOOGLE_API_KEY`
+   * `HF_TOKEN`
+3. Link the remote and push the branch:
    ```bash
    git remote add space https://huggingface.co/spaces/YOUR_USERNAME/balochi-ai-agent
    git push space main
    ```
 
-### Deploying to Google Cloud Run
-You can easily deploy to GCP Cloud Run using the `adk` deployment command:
+### ☁️ Deploying to Google Cloud Run
+Deploy the agent container to Google Cloud Run instantly using the ADK deployment engine:
 ```bash
 adk deploy cloud_run \
-  --project YOUR_GCP_PROJECT_ID \
+  --project YOUR_PROJECT_ID \
   --region us-central1 \
   --service-name balochi-ai-agent \
   app
@@ -351,20 +289,14 @@ adk deploy cloud_run \
 
 ## 🛠️ Troubleshooting
 
-- **Error: `429 RESOURCE_EXHAUSTED`**:
-  *Cause:* Your Gemini API key has exceeded its free tier rate limit.
-  *Fix:* Wait 1 minute or configure a paid billing tier in Google AI Studio.
-- **Error: `503 Service Unavailable` on Hugging Face**:
-  *Cause:* The custom translation, OCR, or ASR model is currently cold-booting on the Hugging Face server.
-  *Fix:* The client includes automatic retries. Wait 20 seconds and resubmit your request.
-- **Error: `HF_TOKEN not found`**:
-  *Cause:* Your token is either missing or your `.env` file is not configured.
-  *Fix:* Double check that your `.env` contains `HF_TOKEN=hf_...` and is loaded correctly.
+* **`429 RESOURCE_EXHAUSTED` (Google API)**: Your Gemini Free Tier has hit the request-per-minute limit. Simply wait 60 seconds or switch your key to a pay-as-you-go plan.
+* **`503 Service Unavailable` (HuggingFace API)**: The custom model is cold-starting. The script has built-in auto-retries, but if it fails, please wait 30 seconds and run the query again.
+* **`HF_TOKEN Error`**: Verify that your `.env` file does not contain spaces around the `=` sign and that your token has read permissions.
 
 ---
 
 ## 📜 Author & License
 
-Developed with 💖 by **Shah Bakhsh** — building open NLP infrastructure for underserved language communities.
+Designed & Developed by **Shah Bakhsh** — *Empowering underserved languages, one agent at a time.*
 
-This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
+Distributed under the **MIT License**. See `LICENSE` for details.
